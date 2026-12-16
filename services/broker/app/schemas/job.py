@@ -3,7 +3,7 @@ from enum import Enum
 from typing import Any
 from uuid import UUID
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class JobStatus(str, Enum):
@@ -16,9 +16,9 @@ class JobStatus(str, Enum):
 
 class JobSubmissionRequest(BaseModel):
     client_id: UUID
-    job_type: str
+    job_type: str = Field(min_length=1, max_length=100)
     payload: dict[str, Any]
-    idempotency_key: str
+    idempotency_key: str = Field(min_length=1, max_length=255)
 
 
 class JobSubmissionResponse(BaseModel):

@@ -6,6 +6,8 @@ from sqlalchemy.ext.asyncio import (
 
 from app.core.config import settings
 
+from collections.abc import AsyncIterator
+
 
 engine = create_async_engine(
     settings.database_url,
@@ -20,7 +22,6 @@ AsyncSessionLocal = async_sessionmaker(
     expire_on_commit=False,
 )
 
-
-async def get_db_session():
+async def get_db_session() -> AsyncIterator[AsyncSession]:
     async with AsyncSessionLocal() as session:
         yield session
