@@ -15,6 +15,7 @@ class JobStatus(str, Enum):
 
 
 class JobSubmissionRequest(BaseModel):
+    client_id: UUID
     job_type: str
     payload: dict[str, Any]
     idempotency_key: str
