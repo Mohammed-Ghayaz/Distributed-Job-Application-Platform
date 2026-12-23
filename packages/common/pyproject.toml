@@ -1,0 +1,15 @@
+[project]
+name = "djp-common"
+version = "0.1.0"
+description = "Shared models and database infrastructure for the Distributed Job Processing Platform"
+requires-python = ">=3.12"
+dependencies = [
+    "sqlalchemy[asyncio]>=2.1.10",
+]
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
