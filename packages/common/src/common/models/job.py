@@ -6,7 +6,9 @@ from uuid import UUID, uuid4
 from sqlalchemy import CheckConstraint, DateTime, String, UniqueConstraint, func
 from sqlalchemy.dialects.postgresql import JSONB, UUID as PGUUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy import Enum as SAEnum
 
+from common.models.enums import JobStatus
 from common.db.base import Base
 
 if TYPE_CHECKING:
@@ -16,10 +18,6 @@ if TYPE_CHECKING:
 class Job(Base):
     __tablename__ = "jobs"
     __table_args__ = (
-        CheckConstraint(
-            "status IN ('ACCEPTED', 'QUEUED', 'RUNNING', 'COMPLETED', 'FAILED')",
-            name="ck_jobs_status",
-        ),
         UniqueConstraint(
             "client_id",
             "idempotency_key",
@@ -34,7 +32,15 @@ class Job(Base):
     job_type: Mapped[str] = mapped_column(String(100), nullable=False)
     payload: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
     idempotency_key: Mapped[str] = mapped_column(String(255), nullable=False)
-    status: Mapped[str] = mapped_column(String, nullable=False)
+    status: Mapped[JobStatus] = mapped_column(
+        SAEnum(
+            JobStatus,
+            name="ck_jobs_status",
+            native_enum=False,
+            create_constraint=True,
+        ),
+        nullable=False,
+    )
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()

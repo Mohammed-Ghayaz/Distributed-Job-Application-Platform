@@ -3,6 +3,8 @@ src/common/__init__.py
 src/common/db/__init__.py
 src/common/db/base.py
 src/common/models/__init__.py
+src/common/models/job.py
+src/common/models/job_attempt.py
 src/djp_common.egg-info/PKG-INFO
 src/djp_common.egg-info/SOURCES.txt
 src/djp_common.egg-info/dependency_links.txt
