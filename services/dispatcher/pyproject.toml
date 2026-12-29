@@ -11,9 +11,17 @@ dependencies = [
     "fastapi>=0.168.4",
     "psycopg[binary]>=3.3.10",
     "pydantic-settings>=2.16.4",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
     "sqlalchemy>=2.1.10",
     "uvicorn>=0.58.0",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.uv.sources]
 djp-common = { path = "../../packages/common", editable = true }
