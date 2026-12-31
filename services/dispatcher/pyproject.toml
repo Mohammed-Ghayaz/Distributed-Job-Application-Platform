@@ -25,3 +25,8 @@ asyncio_default_fixture_loop_scope = "function"
 
 [tool.uv.sources]
 djp-common = { path = "../../packages/common", editable = true }
+
+[dependency-groups]
+dev = [
+    "pytest-cov>=7.1.0",
+]

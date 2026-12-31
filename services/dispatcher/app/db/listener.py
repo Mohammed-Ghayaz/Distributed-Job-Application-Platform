@@ -1,6 +1,7 @@
 from app.queue.rabbitmq import publish_job
 import psycopg
 from uuid import UUID
+import asyncio
 
 from common.core.logging import get_logger
 
@@ -34,7 +35,7 @@ async def listen_for_accepted_jobs() -> None:
                 try:
                     job_id = UUID(notification.payload)
 
-                except:
+                except ValueError:
                     logger.error("Invalid Job ID received in notification %s", notification.payload)
                     continue
 
@@ -81,3 +82,19 @@ async def listen_for_accepted_jobs() -> None:
             "PostgreSQL notification listener failed"
         )
         raise
+
+
+async def run_listener() -> None:
+    while True:
+        try:
+            await listen_for_accepted_jobs()
+
+        except asyncio.CancelledError:
+            raise
+
+        except Exception:
+            logger.warning(
+                "Listener disconnected. Retrying in 5 seconds..."
+            )
+
+        await asyncio.sleep(5)

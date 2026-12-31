@@ -6,7 +6,7 @@ from sqlalchemy import text
 
 from common.core.logging import configure_logging, get_logger
 
-from app.db.listener import listen_for_accepted_jobs
+from app.db.listener import run_listener
 from app.db.session import engine
 from app.queue.rabbitmq import connect, close
 
@@ -33,7 +33,7 @@ async def lifespan(app: FastAPI):
 
     # Start PostgreSQL notification listener
     listener_task = asyncio.create_task(
-        listen_for_accepted_jobs()
+        run_listener()
     )
 
     yield
